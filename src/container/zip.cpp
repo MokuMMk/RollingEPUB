@@ -1,7 +1,8 @@
 /*
  * RollingEPUB read-only ZIP container reader.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  *
  * Uses the vendored miniz central-directory reader (third_party/miniz.c) with
  * a custom mz_file_read_func that reads through the repub_platform_t file

@@ -1,7 +1,8 @@
 /*
  * RollingEPUB text and path utilities.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  *
  * Provenance:
  *  - UTF-8 decoding, entity handling and package path resolution are adapted

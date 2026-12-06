@@ -15,8 +15,9 @@ projects with compatible permissive licenses.
 | Noto Sans subset (tests only) | SIL OFL 1.1 | TTF rendering tests/demo |
 
 Every adapted source file carries an SPDX identifier and a `Provenance:` comment
-naming the original project and file. The full attributions are in
-[`NOTICE`](../NOTICE).
+naming the original project and file. Files that contain Apache-2.0-derived
+Read Pico portions use `SPDX-License-Identifier: MIT AND Apache-2.0`; the full
+attributions are in [`NOTICE`](../NOTICE).
 
 ## Apache-2.0 compliance
 
@@ -35,6 +36,19 @@ obligations are:
 If you redistribute RollingEPUB, keep `NOTICE`, `licenses/` and the SPDX headers
 intact. You may relicense your own additions under MIT/Apache-2.0-compatible
 terms; you cannot remove the upstream notices.
+
+## Experimental image backends
+
+`REPUB_ENABLE_FAST_JPEG_DECODE` and `REPUB_ENABLE_STREAM_PNG` are optional
+compile-time hooks, not bundled third-party code. If you enable them and supply
+a JPEGDEC/libpng/other backend, that backend's license is your responsibility:
+
+- Apache-2.0 JPEGDEC: keep its copyright and NOTICE, and state modifications.
+- libpng: comply with the PNG Reference Library License and include its notice.
+- Any ESP-IDF component: keep the component's license in the firmware image.
+
+The default build remains MIT with the Apache-2.0 Read Pico portions described
+above.
 
 ## What is NOT used
 

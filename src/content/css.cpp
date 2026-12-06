@@ -1,7 +1,8 @@
 /*
  * RollingEPUB CSS cascade engine - implementation.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  *
  * Rewritten for RollingEPUB (namespace repub, CssStyle::defined bitmask,
  * CssLength::to_px, per-chapter family interning) from:

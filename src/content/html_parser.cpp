@@ -58,7 +58,8 @@
  *  lib/Epub/Epub/parsers/ChapterHtmlSlimParser.cpp (MIT).  Rewritten in C++17
  *  against the RollingEPUB contracts; no ESP-IDF/Arduino dependencies.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  */
 #include "content/flow.h"
 

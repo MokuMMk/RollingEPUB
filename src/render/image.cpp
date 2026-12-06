@@ -10,7 +10,8 @@
  * Header probing (PNG/JPEG/GIF/BMP/WebP) never decodes the pixels and is safe
  * on arbitrary input; every read is bounds checked against the caller size.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico image-probing portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  */
 
 #include "render/image.h"

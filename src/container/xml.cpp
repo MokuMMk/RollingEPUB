@@ -1,7 +1,8 @@
 /*
  * RollingEPUB minimal XML pull parser.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  *
  * Provenance: tokeniser structure adapted from Read Pico main/book/book_epub.c
  * (Apache-2.0) and from the Expat-based state machines under CrossMux

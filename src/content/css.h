@@ -15,7 +15,8 @@
  * Not supported: sibling combinators, attribute selectors, pseudo-classes
  * other than ::first-letter, CSS variables, external @import.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  */
 #ifndef REPUB_SRC_CONTENT_CSS_H
 #define REPUB_SRC_CONTENT_CSS_H

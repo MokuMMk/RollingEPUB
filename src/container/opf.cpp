@@ -3,7 +3,8 @@
  * manifest, spine, cover, CSS, NCX/NAV TOC, resources, embedded fonts,
  * encryption probe and the public repub_book_* API glue.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  *
  * Provenance:
  *  - Container/OPF/spine/cover pipeline adapted from Read Pico

@@ -1,7 +1,8 @@
 /*
  * RollingEPUB layout engine: Flow -> paginated pages.
  *
- * SPDX-License-Identifier: MIT
+ * SPDX-FileCopyrightText: 2026 mindreset (Read Pico portions)
+ * SPDX-License-Identifier: MIT AND Apache-2.0
  *
  * Algorithm provenance
  * --------------------
