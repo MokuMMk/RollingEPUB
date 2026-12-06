@@ -676,7 +676,8 @@ repub_err_t repub_reader_render(repub_reader_t *reader, repub_canvas_t *canvas,
 /* 0.0 .. 1.0 across the whole book (byte weighted, includes current page). */
 float repub_reader_progress(const repub_reader_t *reader);
 
-/* Footnotes: hit test the current page, then open a popup layout. */
+/* Footnotes: hit test the current page with a small finger-friendly tolerance,
+ * then open a popup layout. */
 int32_t repub_reader_note_at(const repub_reader_t *reader, int32_t x, int32_t y);
 /* Note text for the current chapter's note index. */
 repub_err_t repub_reader_note_text(const repub_reader_t *reader,

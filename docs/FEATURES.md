@@ -182,13 +182,13 @@ Verified on the host (Windows/MinGW g++ 16, C++17):
 | --- | --- | --- |
 | Container (ZIP/XML/OPF/NAV/NCX/resources/errors) | 15 | pass |
 | CSS cascade | 21 | pass |
-| HTML → Flow | 16 | pass |
+| HTML → Flow | 17 | pass |
 | Layout (horizontal/CJK/vertical/notes/images) | 24 | pass |
 | Hyphenation (English Liang) | 6 | pass |
 | Image decode/scale/probe/draw | 14 | pass |
 | Canvas/font/page render | 15 | pass |
 | Public API, reader, popup, viewer, facade | 10 | pass |
-| **Total** | **121** | **8/8 suites pass** |
+| **Total** | **122** | **8/8 suites pass** |
 
 Additional verification:
 - release build with `-Werror`: clean.

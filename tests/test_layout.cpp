@@ -537,6 +537,11 @@ REPUB_TEST(layout_note_markers) {
         REPUB_CHECK_EQ(page.notes[0].icon, -1);
         REPUB_CHECK(page.notes[0].rect.w > 0 && page.notes[0].rect.h > 0);
         REPUB_CHECK(page.notes[0].rect.x >= content_left(spec));
+        /* The stored rect is in page coordinates, not body-relative: this is
+         * the Read Pico marker-rect y fix. */
+        REPUB_CHECK(page.notes[0].rect.y >= spec.page_rect.y + spec.margin_top_px);
+        REPUB_CHECK(page.notes[0].rect.y + page.notes[0].rect.h <=
+                    spec.page_rect.y + spec.page_rect.h - spec.margin_bottom_px);
         REPUB_CHECK(page.info.note_count == 1u);
     }
     /* Icon marker: U+FFFC placeholder reserves an icon-sized inline box. */

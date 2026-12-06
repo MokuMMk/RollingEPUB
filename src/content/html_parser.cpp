@@ -1769,10 +1769,17 @@ class ChapterParser {
             }
             if (duplicate) continue;
             std::string note_text;
-            if (ref.same_file)
+            if (ref.same_file) {
                 note_text = same_file_note_text(ref.target_id);
-            else
+                /* Huge front matter can exhaust the id-range table before the
+                 * note target; scan the source once more for a structurally
+                 * footnote element (same fallback Read Pico uses for large
+                 * same-file notes). */
+                if (note_text.empty())
+                    note_text = extract_element_text(html_, ref.target_id, true);
+            } else {
                 note_text = cross_file_note_text(ref.target_file, ref.target_id);
+            }
             if (note_text.empty()) continue;
             seen.push_back(ref.href_raw);
             FlowNote note;

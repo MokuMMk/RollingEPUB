@@ -1,4 +1,4 @@
-﻿/*
+/*
  * RollingEPUB HTML/CSS -> Flow parser tests.
  *
  * Uses the real EPUB fixtures through the container/book layer, plus
@@ -804,6 +804,55 @@ REPUB_TEST(flow_deep_nesting_and_malformed) {
 /* ---------------------------------------------------------------------- */
 /* empty / bounded input                                                  */
 /* ---------------------------------------------------------------------- */
+
+REPUB_TEST(flow_note_same_file_after_id_cap) {
+    FixtureBook fixture("latin.epub");
+    REPUB_CHECK(fixture.ok);
+    repub::repub_chapter chapter;
+
+    /* Read Pico also accepts a same-file note whose href names the current
+     * file explicitly ("chapter.xhtml#note"), not only a bare "#note". */
+    const std::string chapter_href = fixture.book.spine[0].href;
+    const std::string named_href =
+        chapter_href.substr(chapter_href.find_last_of('/') + 1) + "#named-note";
+    const std::string named_html =
+        "<html><body><p>Text<a class=\"noteref\" href=\"" + named_href +
+        "\">1</a>.</p><p class=\"footnote\" id=\"named-note\">Named same-file note.</p>"
+        "</body></html>";
+    parse_synthetic(fixture.book, named_html, &chapter);
+    REPUB_CHECK_EQ(chapter.flow.notes.size(), 1u);
+    REPUB_CHECK(has(chapter.flow.notes[0].text, "Named same-file note"));
+    chapter_clear(&chapter);
+
+    /* The parser keeps a bounded id table (256).  A note target after a long
+     * front-matter id run must still be extracted through the source fallback,
+     * matching Read Pico's large-chapter same-file note fix. */
+    std::string html = "<html><body>";
+    for (int i = 0; i < 300; ++i) {
+        html += "<span id=\"pre" + std::to_string(i) + "\">.</span>";
+    }
+    html += "<p>Body text<a class=\"noteref\" href=\"#note\">1</a>.</p>";
+    html += "<p class=\"footnote\" id=\"note\">Same-file note after the id cap.</p>";
+    html += "</body></html>";
+    parse_synthetic(fixture.book, html, &chapter);
+    REPUB_CHECK_EQ(chapter.flow.notes.size(), 1u);
+    const FlowNote* note = find_note(chapter.flow, "#note");
+    REPUB_CHECK(note != nullptr);
+    REPUB_CHECK(has(note->text, "Same-file note after the id cap"));
+    check_flow_invariants(chapter.flow);
+    chapter_clear(&chapter);
+
+    /* Zero-width characters inside the note target are stripped while the
+     * other UTF-8 code points survive byte-exactly. */
+    const std::string zw =
+        "<html><body><p>Text<a href=\"#n2\">2</a></p>"
+        "<p class=\"footnote\" id=\"n2\">A&#x200B;B&#xFEFF;C \u4e2d\u6587</p>"
+        "</body></html>";
+    parse_synthetic(fixture.book, zw, &chapter);
+    REPUB_CHECK_EQ(chapter.flow.notes.size(), 1u);
+    REPUB_CHECK_STR_EQ(chapter.flow.notes[0].text, "ABC \xe4\xb8\xad\xe6\x96\x87");
+    chapter_clear(&chapter);
+}
 
 REPUB_TEST(flow_empty_and_limits) {
     FixtureBook fixture("latin.epub");

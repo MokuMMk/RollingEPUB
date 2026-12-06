@@ -58,6 +58,28 @@ Notes:
 | `book_index_cache` / search | not in v1 (render/search components stay in the reader) |
 | `book_txt` / GBK | out of scope (content provider layer) |
 
+### Footnote updates ported from Read Pico
+
+The footnote path follows the later Read Pico reader fixes rather than the
+original `html_text` port:
+
+- A same-file marker may name the current file explicitly
+  (`chapter.xhtml#note`), not only a bare `#note`; the target is extracted from
+  the chapter body.
+- Same-file targets are still found after a long front-matter id run, when the
+  parser's bounded id table no longer holds the note id: the source element is
+  scanned directly as a structural footnote.
+- Both text markers and icon markers are returned by `repub_page_note_at`;
+  `repub_reader_note_at` adds a small finger-friendly pad around the layout
+  rect without changing the rect the application draws.
+- Note marker rects are page coordinates (including page margins), matching
+  `book_layout_page_note_marker_rect` after the Read Pico y-coordinate fix.
+- Note text is copied/owned by the chapter, so cross-file notes do not depend on
+  the current body slice; zero-width characters are stripped while the rest of
+  the UTF-8 text is preserved.
+- `repub_reader_note_popup_open` lays out the note text itself, not a slice of
+  the chapter body.
+
 ### Platform glue
 
 Read Pico uses ESP-IDF VFS directly. Provide RollingEPUB's platform callbacks by

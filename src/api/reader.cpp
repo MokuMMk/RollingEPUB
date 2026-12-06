@@ -545,7 +545,14 @@ int32_t repub_reader_note_at(const repub_reader_t* reader, int32_t x, int32_t y)
     int32_t best = -1;
     long long best_area = 0;
     for (const repub_page_note_marker_t& marker : page->notes) {
-        if (!rect_contains(marker.rect, x, y)) continue;
+        /* Body-text markers are one glyph wide; a little touch tolerance keeps them
+         * usable with a finger without changing the layout rect the caller draws. */
+        const int pad_x = std::max(2, marker.rect.h / 2);
+        const int pad_y = std::max(2, marker.rect.h / 4);
+        if (x < marker.rect.x - pad_x || x > marker.rect.x + marker.rect.w + pad_x ||
+            y < marker.rect.y - pad_y || y > marker.rect.y + marker.rect.h + pad_y) {
+            continue;
+        }
         const long long area =
             static_cast<long long>(marker.rect.w) * static_cast<long long>(marker.rect.h);
         if (best < 0 || area <= best_area) {

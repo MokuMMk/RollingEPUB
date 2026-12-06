@@ -568,6 +568,11 @@ REPUB_TEST(api_note_popup) {
         const int32_t cx = marker->rect.x + marker->rect.w / 2;
         const int32_t cy = marker->rect.y + marker->rect.h / 2;
         REPUB_CHECK_EQ(repub_reader_note_at(reader, cx, cy), marker->note_index);
+        /* A little outside the glyph/icon still hits: the high-level tap target
+         * follows the Read Pico footnote-marker padding. */
+        REPUB_CHECK_EQ(repub_reader_note_at(reader, marker->rect.x - 2,
+                                            marker->rect.y + marker->rect.h / 2),
+                       marker->note_index);
     }
     REPUB_CHECK_EQ(repub_reader_note_at(reader, -5000, -5000), -1);
 
