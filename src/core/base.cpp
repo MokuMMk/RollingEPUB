@@ -174,6 +174,12 @@ uint32_t feature_mask() {
 #if REPUB_ENABLE_ENCRYPTION_PROBE
     mask |= REPUB_FEATURE_ENCRYPTION_PROBE;
 #endif
+#if REPUB_ENABLE_FAST_JPEG_DECODE
+    mask |= REPUB_FEATURE_FAST_JPEG_DECODE;
+#endif
+#if REPUB_ENABLE_STREAM_PNG
+    mask |= REPUB_FEATURE_STREAM_PNG;
+#endif
     return mask;
 }
 

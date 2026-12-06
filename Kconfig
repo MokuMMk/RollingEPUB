@@ -54,6 +54,12 @@ menu "RollingEPUB"
     config REPUB_ENABLE_GIF
         bool "GIF decoding"
         default y
+    config REPUB_ENABLE_FAST_JPEG_DECODE
+        bool "EXPERIMENTAL: platform fast JPEG decoder hook"
+        default n
+    config REPUB_ENABLE_STREAM_PNG
+        bool "EXPERIMENTAL: platform streaming PNG renderer hook"
+        default n
     config REPUB_ENABLE_CACHE
         bool "In-memory chapter/layout cache"
         default y

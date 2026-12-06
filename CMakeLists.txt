@@ -76,6 +76,8 @@ option(REPUB_ENABLE_IMAGES "Image decoding" ON)
 option(REPUB_ENABLE_IMAGE_ZOOM "Pan/zoom image viewer" ON)
 option(REPUB_ENABLE_GIF "GIF decoding" ON)
 option(REPUB_ENABLE_WEBP "WebP decoding (external decoder hook)" OFF)
+option(REPUB_ENABLE_FAST_JPEG_DECODE "EXPERIMENTAL: platform fast JPEG decoder hook" OFF)
+option(REPUB_ENABLE_STREAM_PNG "EXPERIMENTAL: platform streaming PNG renderer hook" OFF)
 option(REPUB_ENABLE_CACHE "In-memory chapter/layout cache" ON)
 option(REPUB_ENABLE_PROGRESS "Byte weighted progress" ON)
 
@@ -86,7 +88,8 @@ set(REPUB_FEATURE_DEFS "")
 foreach(opt
         TOC COVER ENCRYPTION_PROBE CSS FOOTNOTES TABLES DROP_CAPS RUBY
         HYPHENATION VERTICAL_TEXT BIDI TTF BUILTIN_FONT TEXT_ANTIALIASING
-        DITHERING GRAYSCALE IMAGES IMAGE_ZOOM GIF WEBP CACHE PROGRESS)
+        DITHERING GRAYSCALE IMAGES IMAGE_ZOOM GIF WEBP CACHE PROGRESS
+        FAST_JPEG_DECODE STREAM_PNG)
     if(REPUB_ENABLE_${opt})
         list(APPEND REPUB_FEATURE_DEFS REPUB_ENABLE_${opt}=1)
     else()

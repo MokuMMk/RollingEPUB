@@ -352,6 +352,32 @@ repub_err_t repub_canvas_draw_image(repub_canvas_t* canvas,
 #endif
 }
 
+repub_err_t repub_canvas_draw_png(repub_canvas_t* canvas, const void* data, size_t size,
+                                  const repub_image_view_t* view) {
+    repub::repub_canvas* c = repub::api::cast_canvas(canvas);
+    if (!c || !data || size == 0 || !view) return REPUB_ERR_INVALID_ARG;
+#if !REPUB_ENABLE_IMAGES
+    return REPUB_ERR_UNSUPPORTED;
+#else
+#if REPUB_ENABLE_STREAM_PNG
+    if (c->platform && c->platform->stream_png_draw) {
+        const repub_err_t streamed = c->platform->stream_png_draw(
+            c->platform->ctx, data, size,
+            reinterpret_cast<repub_canvas_t*>(c), view);
+        if (streamed != REPUB_ERR_UNSUPPORTED) return streamed;
+    }
+#endif
+    repub::repub_image* decoded_image = nullptr;
+    const repub_err_t decoded =
+        repub::image_decode(c->platform, data, size, 0, 0, &decoded_image);
+    if (decoded != REPUB_OK) return decoded;
+    const repub_err_t drawn = repub_canvas_draw_image(
+        canvas, reinterpret_cast<repub_image_t*>(decoded_image), view);
+    repub::image_free(decoded_image);
+    return drawn;
+#endif
+}
+
 /* ------------------------------------------------------------------------- */
 /* Page accessors                                                            */
 /* ------------------------------------------------------------------------- */

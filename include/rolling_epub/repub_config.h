@@ -84,6 +84,17 @@
 #ifndef REPUB_ENABLE_WEBP
 #define REPUB_ENABLE_WEBP 0 /* needs an external decoder; opt-in */
 #endif
+/* EXPERIMENTAL: let the platform supply a fast JPEG decoder.  The built-in
+ * stb_image path remains the default and the fallback when the hook is absent
+ * or returns REPUB_ERR_UNSUPPORTED. */
+#ifndef REPUB_ENABLE_FAST_JPEG_DECODE
+#define REPUB_ENABLE_FAST_JPEG_DECODE 0
+#endif
+/* EXPERIMENTAL: allow direct PNG rendering through a platform row renderer
+ * (e.g. libpng decode-while-draw).  Defaults to the stable decode+scale path. */
+#ifndef REPUB_ENABLE_STREAM_PNG
+#define REPUB_ENABLE_STREAM_PNG 0
+#endif
 #ifndef REPUB_MAX_IMAGE_BYTES
 #define REPUB_MAX_IMAGE_BYTES (16u * 1024u * 1024u)
 #endif

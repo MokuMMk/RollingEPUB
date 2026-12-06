@@ -68,7 +68,9 @@ enum repub_feature {
     REPUB_FEATURE_WEBP = 1u << 18,
     REPUB_FEATURE_CACHE = 1u << 19,
     REPUB_FEATURE_PROGRESS = 1u << 20,
-    REPUB_FEATURE_ENCRYPTION_PROBE = 1u << 21
+    REPUB_FEATURE_ENCRYPTION_PROBE = 1u << 21,
+    REPUB_FEATURE_FAST_JPEG_DECODE = 1u << 22, /* EXPERIMENTAL */
+    REPUB_FEATURE_STREAM_PNG = 1u << 23        /* EXPERIMENTAL */
 };
 
 typedef struct repub_build_info {
@@ -144,6 +146,11 @@ typedef enum repub_dither {
 
 typedef struct repub_file repub_file_t; /* opaque platform file handle */
 
+/* Opaque types referenced by the optional platform image hooks below. */
+typedef struct repub_image repub_image_t;
+typedef struct repub_canvas repub_canvas_t;
+typedef struct repub_image_view repub_image_view_t;
+
 typedef struct repub_allocator {
     void *ctx;
     void *(*alloc)(void *ctx, size_t size);
@@ -169,6 +176,17 @@ typedef struct repub_platform {
     void (*log)(void *ctx, int level, const char *message);
     /* Optional. Monotonic milliseconds, used for cache invalidation/bench. */
     uint32_t (*ticks_ms)(void *ctx);
+
+    /* EXPERIMENTAL fast-image hooks.  They are only consulted when the
+     * REPUB_ENABLE_FAST_JPEG_DECODE / REPUB_ENABLE_STREAM_PNG compile-time
+     * features are enabled.  Return REPUB_ERR_UNSUPPORTED to fall back to the
+     * built-in stb_image path. */
+    repub_err_t (*fast_jpeg_decode)(void *ctx, const void *data, size_t size,
+                                    int32_t max_width, int32_t max_height,
+                                    repub_image_t **out);
+    repub_err_t (*stream_png_draw)(void *ctx, const void *data, size_t size,
+                                   repub_canvas_t *canvas,
+                                   const repub_image_view_t *view);
 } repub_platform_t;
 
 /* Platform backed by stdio + malloc. Suitable for desktop and tests. */
@@ -205,7 +223,6 @@ typedef struct repub_font_desc {
 /* ------------------------------------------------------------------------- */
 
 typedef struct repub_book repub_book_t;
-typedef struct repub_image repub_image_t; /* defined below */
 
 typedef struct repub_open_options {
     uint32_t struct_size; /* sizeof(repub_open_options_t) */
@@ -516,8 +533,6 @@ size_t repub_page_text(const repub_page_t *page, char *buf, size_t cap);
 /* Canvas                                                                    */
 /* ------------------------------------------------------------------------- */
 
-typedef struct repub_canvas repub_canvas_t;
-
 /* Allocate a canvas owned by the library. */
 repub_canvas_t *repub_canvas_create(const repub_platform_t *platform,
                                     int32_t width, int32_t height,
@@ -576,7 +591,7 @@ typedef enum repub_image_fit {
     REPUB_IMAGE_FIT_COVER = 2  /* fill dest preserving aspect, crop overflow */
 } repub_image_fit_t;
 
-typedef struct repub_image_view {
+struct repub_image_view {
     uint32_t struct_size;
     repub_rect_t dest;         /* where the image is drawn */
     float zoom;                /* 1.0 = fit; 2.0 = twice that size */
@@ -585,11 +600,17 @@ typedef struct repub_image_view {
     repub_image_fit_t fit;
     repub_dither_t dither;
     int32_t background_level;  /* canvas level behind transparent pixels */
-} repub_image_view_t;
+};
 
 repub_err_t repub_canvas_draw_image(repub_canvas_t *canvas,
                                     const repub_image_t *image,
                                     const repub_image_view_t *view);
+/* EXPERIMENTAL: draw encoded PNG bytes directly.  With REPUB_ENABLE_STREAM_PNG
+ * and repub_platform_t::stream_png_draw set, the platform renderer is used;
+ * otherwise this falls back to decode + repub_canvas_draw_image. */
+repub_err_t repub_canvas_draw_png(repub_canvas_t *canvas,
+                                  const void *data, size_t size,
+                                  const repub_image_view_t *view);
 
 /* ------------------------------------------------------------------------- */
 /* Page rendering                                                            */

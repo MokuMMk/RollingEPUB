@@ -45,6 +45,10 @@
 - 图片重采样：`image_scale` / `canvas_draw_image` / 缩放查看器均为**双线性**
   （放大与缩小都做插值；与 Read Pico 的看片缩放口径一致，Read Pico 缩小另用
   area 平均以保留细线，RollingEPUB 当前统一为双线性）。
+- 实验性图片后端（默认关闭，不影响稳定路径）：`REPUB_ENABLE_FAST_JPEG_DECODE`
+  可通过 `repub_platform_t::fast_jpeg_decode` 接入 JPEGDEC 类解码器；
+  `REPUB_ENABLE_STREAM_PNG` 可通过 `stream_png_draw` 使用逐行 PNG 渲染。
+  两者失败都会回落到内置 stb_image + 双线性路径。
 - 图文混排：块级插图与正文按阅读顺序分页，支持文图同页、图片独占页、
   通栏插图与行内脚注图标；与 Read Pico 一样不实现 CSS `float` 文字环绕。
 - 已验证的缩减构建：无 TTF、无图片、纯文本最小配置均可编译。

@@ -672,6 +672,31 @@ REPUB_TEST(api_image_viewer) {
                                              -9.0f, 9.0f, nullptr),
                    REPUB_OK);
 
+    /* Encoded-PNG entry point: with the experimental hook off it must fall
+     * back to the stable decode + draw path. */
+    const repub_chapter_t* chapter = repub_reader_chapter(reader);
+    if (chapter && repub_chapter_image_count(chapter) > 0) {
+        const repub_chapter_image_info_t* info = repub_chapter_image(chapter, 0);
+        void* encoded = nullptr;
+        size_t encoded_size = 0;
+        repub_book_t* reader_book = repub_reader_book(reader);
+        if (info && reader_book &&
+            repub_book_read_resource(reader_book, info->href, &encoded, &encoded_size) == REPUB_OK &&
+            encoded && encoded_size) {
+            repub_canvas_clear(canvas, 255);
+            repub_image_view_t view{};
+            view.struct_size = sizeof(view);
+            view.dest = repub_rect_t{0, 0, 400, 600};
+            view.fit = REPUB_IMAGE_FIT_CONTAIN;
+            view.zoom = 1.0f;
+            view.dither = REPUB_DITHER_NONE;
+            view.background_level = 255;
+            REPUB_CHECK_EQ(repub_canvas_draw_png(canvas, encoded, encoded_size, &view), REPUB_OK);
+            REPUB_CHECK(count_non_white_gray(canvas) > 0);
+            repub_free(nullptr, encoded);
+        }
+    }
+
     /* Image hit test (guarded: image pages may not be page 0). */
     const repub_page_t* page = repub_reader_page(reader);
     if (page) {

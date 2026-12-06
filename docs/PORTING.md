@@ -80,6 +80,20 @@ original `html_text` port:
 - `repub_reader_note_popup_open` lays out the note text itself, not a slice of
   the chapter body.
 
+### Optional fast image backends
+
+The newer Read Pico image paths (JPEGDEC full-plane JPEG and row-streamed
+direct PNG) depend on platform libraries. RollingEPUB keeps them optional:
+
+- `REPUB_ENABLE_FAST_JPEG_DECODE` + `repub_platform_t::fast_jpeg_decode` for a
+  JPEGDEC-style decoder.
+- `REPUB_ENABLE_STREAM_PNG` + `repub_platform_t::stream_png_draw` for a
+  libpng/ZIP-row renderer used by `repub_canvas_draw_png`.
+
+Both are off by default; `repub_image_decode` / `repub_canvas_draw_png` fall
+back to the tested stb_image + bilinear path if the hook is absent or returns
+`REPUB_ERR_UNSUPPORTED`.
+
 ### Platform glue
 
 Read Pico uses ESP-IDF VFS directly. Provide RollingEPUB's platform callbacks by

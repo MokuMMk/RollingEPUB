@@ -244,6 +244,37 @@ Zoom is relative to the fit size; the viewer clamps zoom to a sane range and
 clips panning so no empty border appears. Transparent pixels are composited on
 `background_level`.
 
+### Experimental fast image backends
+
+Two optional, **default-off** compile-time switches let a reader plug the
+faster Read Pico image paths without changing the stable core:
+
+```c
+/* BUILD: -DREPUB_ENABLE_FAST_JPEG_DECODE=1 */
+platform.fast_jpeg_decode = my_fast_jpeg_decode; /* JPEGDEC-style backend */
+
+/* BUILD: -DREPUB_ENABLE_STREAM_PNG=1 */
+platform.stream_png_draw = my_stream_png_draw;   /* libpng row renderer */
+```
+
+`repub_image_decode()` calls `fast_jpeg_decode` first for JPEG bytes.
+`repub_canvas_draw_png()` calls `stream_png_draw` first for encoded PNG bytes.
+Either hook may return `REPUB_ERR_UNSUPPORTED`; the library then falls back to
+the built-in stb_image decode and bilinear draw path. The hooks are platform
+functions so the portable core does not depend on libpng, JPEGDEC or an RTOS.
+
+```c
+repub_image_view_t view = {0};
+view.struct_size = sizeof(view);
+view.dest = (repub_rect_t){0, 0, 480, 800};
+view.fit = REPUB_IMAGE_FIT_CONTAIN;
+repub_canvas_draw_png(canvas, png_bytes, png_size, &view);
+```
+
+These experimental paths are not the default because they are still being
+validated against all books; the stable decode + scale path remains the
+fallback for every caller.
+
 ## 10. Standalone text layout
 
 Useful for dialogs, search results, dictionary popups, excerpts:

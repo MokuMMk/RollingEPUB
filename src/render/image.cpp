@@ -246,6 +246,24 @@ repub_err_t image_decode(const repub_platform_t* platform, const void* data, siz
     if (size > static_cast<size_t>(REPUB_MAX_IMAGE_BYTES)) return REPUB_ERR_LIMIT;
     if (size > static_cast<size_t>(std::numeric_limits<int>::max())) return REPUB_ERR_LIMIT;
 
+#if REPUB_ENABLE_FAST_JPEG_DECODE
+    /* EXPERIMENTAL: let a platform JPEGDEC-style backend decode JPEGs first.
+     * Any failure falls back to the stable stb_image path. */
+    if (platform && platform->fast_jpeg_decode && size >= 2) {
+        const auto* bytes = static_cast<const uint8_t*>(data);
+        if (bytes[0] == 0xFF && bytes[1] == 0xD8) {
+            repub_image_t* fast = nullptr;
+            const repub_err_t fast_err =
+                platform->fast_jpeg_decode(platform->ctx, data, size, max_width, max_height, &fast);
+            if (fast_err == REPUB_OK && fast) {
+                *out = reinterpret_cast<repub_image*>(fast);
+                return REPUB_OK;
+            }
+            if (fast) image_free(reinterpret_cast<repub_image*>(fast));
+        }
+    }
+#endif
+
     int width = 0;
     int height = 0;
     int components = 0;
