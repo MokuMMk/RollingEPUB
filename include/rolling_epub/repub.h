@@ -40,9 +40,9 @@ extern "C" {
 /* ------------------------------------------------------------------------- */
 
 #define REPUB_VERSION_MAJOR 1
-#define REPUB_VERSION_MINOR 0
+#define REPUB_VERSION_MINOR 1
 #define REPUB_VERSION_PATCH 0
-#define REPUB_VERSION_STRING "1.0.0"
+#define REPUB_VERSION_STRING "1.1.0"
 #define REPUB_ABI_VERSION 1u
 
 /* Feature bits returned by repub_build_info()/repub_feature_enabled(). */
@@ -76,7 +76,7 @@ enum repub_feature {
 typedef struct repub_build_info {
     uint32_t abi_version;
     uint32_t features;      /* bitmask of enum repub_feature */
-    const char *version;    /* "1.0.0" */
+    const char *version;    /* "1.1.0" */
     const char *platform;   /* compiler / build description */
 } repub_build_info_t;
 

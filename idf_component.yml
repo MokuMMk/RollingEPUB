@@ -1,4 +1,4 @@
-version: "1.0.0"
+version: "1.1.0"
 description: "Portable EPUB parsing, pagination and rendering library for ESP32 and Arduino."
 url: "https://github.com/MokuMMk/RollingEPUB"
 repository: "https://github.com/MokuMMk/RollingEPUB.git"

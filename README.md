@@ -1,6 +1,6 @@
 # RollingEPUB
 
-[![ESP Component Registry](https://img.shields.io/badge/ESP_Component_Registry-v1.0.0-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://components.espressif.com/components/mokummk/rolling_epub)
+[![ESP Component Registry](https://img.shields.io/badge/ESP_Component_Registry-v1.1.0-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://components.espressif.com/components/mokummk/rolling_epub)
 [![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v5.0%2B-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://docs.espressif.com/projects/esp-idf/)
 [![Arduino](https://img.shields.io/badge/Arduino-compatible-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://www.arduino.cc/)
 
@@ -199,7 +199,7 @@ ESP-IDF 的 `idf_component.yml`/`Kconfig` 覆盖。
 从 ESP Component Registry 安装：
 
 ```bash
-idf.py add-dependency "mokummk/rolling_epub^1.0.0"
+idf.py add-dependency "mokummk/rolling_epub^1.1.0"
 ```
 
 或在 `idf_component.yml` 中声明：
@@ -207,7 +207,7 @@ idf.py add-dependency "mokummk/rolling_epub^1.0.0"
 ```yaml
 dependencies:
   mokummk/rolling_epub:
-    version: "^1.0.0"
+    version: "^1.1.0"
 ```
 
 本地开发仍可把仓库作为组件放入工程：

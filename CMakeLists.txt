@@ -32,7 +32,7 @@ if(DEFINED ESP_PLATFORM)
 endif()
 
 project(RollingEPUB
-    VERSION 1.0.0
+    VERSION 1.1.0
     DESCRIPTION "Portable EPUB parsing, layout and rendering library"
     LANGUAGES C CXX)
 
